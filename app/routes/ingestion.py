@@ -30,7 +30,6 @@ async def ingest_document(file: UploadFile = File(...),chunking_strategy: str = 
 
         # Extracting text from the uploaded document
         text = await extract_text(file)
-
         if not text.strip():
             raise HTTPException(
                 status_code=400,

@@ -9,16 +9,15 @@ from app.services.booking_services import extract_booking_details,check_missing_
 
 router = APIRouter()
 
-
-# Request model
+# Requesting model for question and session_id
 class ChatRequest(BaseModel):
     session_id: str
     question: str
 
 
+# Chat endpoint for handling user questions and generating answers
 @router.post("/chat")
 async def chat(request: ChatRequest):
-
     if not request.session_id.strip():
         raise HTTPException(
             status_code=400,
@@ -36,33 +35,23 @@ async def chat(request: ChatRequest):
         chat_history = await get_chat_history(request.session_id)
 
         # Extract interview booking details
-        details = extract_booking_details(
-            chat_history=chat_history,
-            question=request.question
-        )
+        details = extract_booking_details(chat_history=chat_history,question=request.question)
 
         # Check whether this is an interview booking request
         if details.get("is_booking_request"):
-
             missing_fields = check_missing_details(details)
 
             if missing_fields:
                 field = missing_fields[0].replace("_", " ")
-
                 answer = f"Please provide your {field} to continue the interview booking."
 
             else:
                 error = validate_booking_details(details)
-
                 if error:
                     answer = error
 
                 else:
-                    booking_saved = save_interview_booking(
-                        session_id=request.session_id,
-                        details=details
-                    )
-                    
+                    booking_saved = save_interview_booking(session_id=request.session_id,details=details)
                     if booking_saved:
                         answer = (
                                     "Your interview has been booked successfully! "

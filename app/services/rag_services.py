@@ -8,12 +8,7 @@ model = Groq(
     api_key=os.getenv("GROQ_API_KEY")
 )
 
-
-def generate_answer(
-    question: str,
-    context: str,
-    chat_history: str = ""
-) -> str:
+def generate_answer(question: str,context: str,chat_history: str = "") -> str:
 
     prompt = f"""
     You are a helpful and friendly AI assistant.

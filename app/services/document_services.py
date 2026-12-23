@@ -13,7 +13,6 @@ async def extract_text(file: UploadFile) -> str:
 
     if filename.endswith(".pdf"):
         reader = PdfReader(file.file)
-
         text = ""
 
         for page in reader.pages:
@@ -37,7 +36,6 @@ async def extract_text(file: UploadFile) -> str:
 def split_text(text: str, choose_strategy: str = "recursive"):
 
     if choose_strategy == "fixed":
-
         splitter = CharacterTextSplitter(
             separator=" ",
             chunk_size=500,
@@ -45,7 +43,6 @@ def split_text(text: str, choose_strategy: str = "recursive"):
         )
 
     elif choose_strategy == "recursive":
-
         splitter = RecursiveCharacterTextSplitter(
             chunk_size=500,
             chunk_overlap=50

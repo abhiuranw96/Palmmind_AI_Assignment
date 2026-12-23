@@ -52,15 +52,9 @@ index = pc.Index(index_name)
 
 
 # Store embeddings in Pinecone
-def store_vectors(
-    chunks: list[str],
-    embeddings: list[list[float]],
-    document_name: str,
-    document_id: str
-) -> None:
+def store_vectors(chunks: list[str],embeddings: list[list[float]],document_name: str,document_id: str) -> None:
 
     vectors = []
-
     for i, embedding in enumerate(embeddings):
 
         vector = {
@@ -77,14 +71,10 @@ def store_vectors(
         vectors.append(vector)
 
     index.upsert(vectors=vectors)
-
     print(f"Successfully stored {len(vectors)} vectors!")
     
 
-def search_vectors(
-    query_embedding: list[float],
-    top_k: int = 3
-) -> list[str]:
+def search_vectors(query_embedding: list[float],top_k: int = 3) -> list[str]:
 
     results = index.query(
         vector=query_embedding,
@@ -93,9 +83,7 @@ def search_vectors(
     )
 
     retrieved_chunks = []
-
     for match in results.matches:
-
         if match.metadata and "text" in match.metadata:
             retrieved_chunks.append(match.metadata["text"])
 

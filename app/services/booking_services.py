@@ -15,10 +15,7 @@ client = Groq(
 )
 
 
-def extract_booking_details(
-    chat_history: str,
-    question: str
-) -> dict:
+def extract_booking_details(chat_history: str,question: str) -> dict:
 
     prompt = f"""
     You are an interview booking assistant.
