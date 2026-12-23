@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+pydantic
+pypdf
+langchain-text-splitters
+pinecone
+groq
+redis
+sqlalchemy
+python-dotenv
+sentence-transformers
+python-multipart
+tokenizers<1.0.0
