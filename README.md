@@ -201,6 +201,8 @@ You can test both API endpoints using Swagger UI.
 - Stores document metadata.
 - Stores interview booking information.
 
-## Author
+## Created by
 
 Developed as part of the PalmMind AI Engineer Internship Assignment.
+Name: Abhi Uranw
+Qualification: 7th year student at LPU 
